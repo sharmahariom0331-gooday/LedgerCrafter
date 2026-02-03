@@ -85,27 +85,27 @@ const HeroSection = () => {
       <div className="absolute bottom-40 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
       
       <div className="container mx-auto relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 animate-fade-in">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-100 text-sm font-semibold mb-6 animate-fade-in backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             India's Trusted Legal & Tax Platform
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 animate-fade-in leading-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in leading-tight tracking-tight">
             Empowering India's{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-teal-400 bg-clip-text text-transparent">
               Growth
             </span>
           </h1>
-          
+
           {/* Subheading */}
-          <p className="text-xl md:text-2xl text-accent font-medium italic mb-3 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <p className="text-2xl md:text-3xl text-cyan-200 font-semibold italic mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             Supporting One Business Every Hour
           </p>
-          
-          <p className="text-muted-foreground text-lg mb-8 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+
+          <p className="text-cyan-100/80 text-lg md:text-xl mb-10 animate-fade-in max-w-2xl mx-auto" style={{ animationDelay: "0.15s" }}>
             Professional legal, tax & compliance services for businesses across India
           </p>
 
