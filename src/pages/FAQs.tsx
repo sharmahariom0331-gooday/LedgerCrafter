@@ -114,27 +114,27 @@ const FAQs = () => {
       </section>
 
       {/* FAQ Categories */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
-          <div className="max-w-4xl mx-auto space-y-16">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-orange-50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto space-y-20">
             {faqCategories.map((category, catIndex) => (
               <div key={catIndex} className="animate-fade-in" style={{ animationDelay: `${catIndex * 0.1}s` }}>
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-4xl">{category.icon}</span>
-                  <h2 className="text-2xl md:text-3xl font-bold text-foreground">{category.title}</h2>
+                <div className="flex items-center gap-5 mb-10 pb-6 border-b-2 border-gray-200">
+                  <span className="text-5xl drop-shadow-lg">{category.icon}</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">{category.title}</h2>
                 </div>
-                <Accordion type="single" collapsible className="space-y-4">
+                <Accordion type="single" collapsible className="space-y-5">
                   {category.faqs.map((faq, faqIndex) => (
                     <AccordionItem
                       key={faqIndex}
                       value={`cat-${catIndex}-faq-${faqIndex}`}
-                      className="bg-card rounded-xl px-6 border-0 card-shadow hover:card-shadow-hover transition-shadow"
+                      className="bg-white rounded-2xl px-8 py-2 border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300"
                     >
-                      <AccordionTrigger className="text-left font-semibold hover:no-underline py-6 text-foreground">
-                        {faq.q}
+                      <AccordionTrigger className="text-left font-bold hover:no-underline py-6 text-foreground text-lg">
+                        <span className="text-orange-600 mr-3">Q.</span>{faq.q}
                       </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">
-                        {faq.a}
+                      <AccordionContent className="text-gray-700 pb-6 leading-relaxed text-base">
+                        <span className="text-orange-600 font-bold">A.</span> {faq.a}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
