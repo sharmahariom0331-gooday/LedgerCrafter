@@ -95,7 +95,9 @@ const servicesData: Record<string, {
     title: "FSSAI License",
     subtitle: "Food license for your food business",
     description: "Get the right FSSAI license—Basic, State or Central—based on your turnover and business type. Fast filing and secure approval support.",
+    image: serviceFssaiImg,
     overview: "FSSAI license is mandatory for all food businesses in India. We help you identify the right license type, prepare documents and file application for quick approval.",
+    benefits: ["Legal food business operation", "Consumer safety compliance", "Export market access", "Insurance eligibility", "Retail and e-commerce ready"],
     documents: ["Identity proof", "Business proof", "Address proof", "Food safety plan", "NOC from local authority", "List of food products"],
     process: ["Eligibility assessment", "Document preparation", "Application filing", "Inspection (if required)", "License issuance"],
     faqs: [
