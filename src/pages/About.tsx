@@ -133,39 +133,39 @@ const About = () => {
       </section>
 
       {/* Team */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto">
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1 animate-fade-in">
               <img
                 src={teamProfessionalsImg}
                 alt="LedgerCrafter Team"
-                className="rounded-2xl shadow-2xl w-full"
+                className="rounded-3xl shadow-2xl w-full"
               />
             </div>
             <div className="order-1 lg:order-2 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <span className="inline-block px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium mb-6">
+              <span className="inline-block px-5 py-2 rounded-full bg-green-100 text-green-700 text-sm font-bold mb-6 uppercase tracking-wide">
                 Meet Our Experts
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">Our Team</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 leading-tight">Our Team</h2>
+              <p className="text-lg text-gray-600 leading-relaxed mb-6">
                 Led by qualified Chartered Accountants (CA) and Company Secretaries (CS), our team brings together expertise across finance, tax, legal and compliance domains. With years of combined experience, we've helped thousands of businesses navigate complex regulatory requirements.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              <p className="text-lg text-gray-600 leading-relaxed mb-8">
                 Every team member is committed to delivering accurate, timely and personalized solutions. We believe in building long-term relationships with our clients based on trust, transparency and exceptional service quality.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="h-5 w-5 text-accent" />
-                  <span className="text-foreground font-medium">Certified Professionals</span>
+              <div className="flex flex-wrap gap-5">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-teal-600 flex-shrink-0" />
+                  <span className="text-foreground font-semibold">Certified Professionals</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="h-5 w-5 text-accent" />
-                  <span className="text-foreground font-medium">Industry Experience</span>
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-teal-600 flex-shrink-0" />
+                  <span className="text-foreground font-semibold">Industry Experience</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <CheckCircle className="h-5 w-5 text-accent" />
-                  <span className="text-foreground font-medium">Client-Focused</span>
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-teal-600 flex-shrink-0" />
+                  <span className="text-foreground font-semibold">Client-Focused</span>
                 </div>
               </div>
             </div>
