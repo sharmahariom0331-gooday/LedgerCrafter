@@ -315,7 +315,34 @@ const ServiceDetail = () => {
         </div>
       </section>
 
-      <div className="container mx-auto py-12">
+      {/* Benefits Section */}
+      {service.benefits && (
+        <section className="py-20 bg-gradient-to-br from-background via-background to-blue-50">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Why Choose This Service?</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">Key benefits that will help your business grow and succeed</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+              {service.benefits.map((benefit, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 animate-fade-in hover:-translate-y-2 border border-gray-100"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center mb-4 shadow-lg">
+                    <Star className="h-6 w-6 text-white" />
+                  </div>
+                  <p className="font-semibold text-foreground text-center">{benefit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="container mx-auto py-12 px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
