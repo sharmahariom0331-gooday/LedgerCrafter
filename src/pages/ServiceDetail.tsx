@@ -20,6 +20,8 @@ const servicesData: Record<string, {
   documents: string[];
   process: string[];
   faqs: { q: string; a: string }[];
+  image?: string;
+  benefits?: string[];
 }> = {
   "company-registration": {
     title: "Company Registration",
