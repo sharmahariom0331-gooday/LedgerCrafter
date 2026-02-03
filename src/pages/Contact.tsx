@@ -62,84 +62,88 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-red-50">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
             {/* Contact Form - Larger */}
-            <div className="lg:col-span-3 bg-card rounded-2xl p-8 md:p-10 card-shadow animate-fade-in">
+            <div className="lg:col-span-3 bg-white rounded-3xl p-8 md:p-12 shadow-xl animate-fade-in border border-gray-200">
               {!isSubmitted ? (
                 <>
-                  <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Send us a Message</h2>
-                  <p className="text-muted-foreground mb-8">We'll respond within 24 hours</p>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Send us a Message</h2>
+                  <p className="text-gray-600 mb-10 text-lg">We'll respond within 24 hours</p>
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Full Name *</label>
+                        <label className="block text-sm font-bold text-foreground mb-3">Full Name *</label>
                         <Input
                           placeholder="Your full name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           required
-                          className="h-12"
+                          className="h-14 rounded-xl border-2 border-gray-200 focus:border-red-500 font-medium"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                        <label className="block text-sm font-bold text-foreground mb-3">Email Address *</label>
                         <Input
                           type="email"
                           placeholder="your@email.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           required
-                          className="h-12"
+                          className="h-14 rounded-xl border-2 border-gray-200 focus:border-red-500 font-medium"
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Phone Number *</label>
+                        <label className="block text-sm font-bold text-foreground mb-3">Phone Number *</label>
                         <Input
                           placeholder="+91 98765 43210"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           required
-                          className="h-12"
+                          className="h-14 rounded-xl border-2 border-gray-200 focus:border-red-500 font-medium"
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-foreground mb-2">Subject *</label>
+                        <label className="block text-sm font-bold text-foreground mb-3">Subject *</label>
                         <Input
                           placeholder="How can we help?"
                           value={formData.subject}
                           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                           required
-                          className="h-12"
+                          className="h-14 rounded-xl border-2 border-gray-200 focus:border-red-500 font-medium"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Your Message *</label>
+                      <label className="block text-sm font-bold text-foreground mb-3">Your Message *</label>
                       <Textarea
                         placeholder="Tell us about your requirements..."
                         rows={6}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         required
+                        className="rounded-xl border-2 border-gray-200 focus:border-red-500 font-medium"
                       />
                     </div>
-                    <Button type="submit" variant="hero" size="xl" className="w-full shadow-lg hover:shadow-xl transition-shadow">
-                      <Send className="h-5 w-5" />
+                    <Button
+                      type="submit"
+                      className="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-lg h-14 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
+                    >
+                      <Send className="h-5 w-5 mr-2" />
                       Send Message
                     </Button>
                   </form>
                 </>
               ) : (
                 <div className="text-center py-16">
-                  <div className="w-24 h-24 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-8 animate-fade-in">
-                    <CheckCircle className="h-12 w-12 text-accent" />
+                  <div className="w-28 h-28 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-8 animate-fade-in shadow-lg">
+                    <CheckCircle className="h-14 w-14 text-white" />
                   </div>
-                  <h3 className="text-3xl font-bold text-foreground mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>Thank You!</h3>
-                  <p className="text-lg text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+                  <h3 className="text-4xl font-bold text-foreground mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>Thank You!</h3>
+                  <p className="text-lg text-gray-600 mb-10 animate-fade-in" style={{ animationDelay: "0.2s" }}>
                     Your message has been received. We'll get back to you within 24 hours.
                   </p>
                   <Button
@@ -149,7 +153,7 @@ const Contact = () => {
                       setIsSubmitted(false);
                       setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
                     }}
-                    className="animate-fade-in"
+                    className="animate-fade-in border-2 text-lg"
                     style={{ animationDelay: "0.3s" }}
                   >
                     Send Another Message
@@ -160,16 +164,16 @@ const Contact = () => {
 
             {/* Contact Info */}
             <div className="lg:col-span-2 space-y-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <div className="bg-card rounded-2xl p-8 card-shadow">
-                <h2 className="text-2xl font-bold text-foreground mb-6">Get in Touch</h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="h-7 w-7 text-primary" />
+              <div className="bg-gradient-to-br from-red-50 to-rose-50 rounded-3xl p-10 shadow-lg border border-red-100">
+                <h2 className="text-2xl font-bold text-foreground mb-8">Get in Touch</h2>
+                <div className="space-y-8">
+                  <div className="flex items-start gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <MapPin className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">Office Address</h3>
-                      <p className="text-muted-foreground leading-relaxed">
+                      <h3 className="font-bold text-foreground mb-2 text-lg">Office Address</h3>
+                      <p className="text-gray-700 leading-relaxed">
                         <strong>LedgerCrafter</strong><br />
                         1st Floor, 34, New Anaj Mandi,<br />
                         Mal Godam Road, Rohtak – 124001,<br />
@@ -178,37 +182,37 @@ const Contact = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="h-7 w-7 text-accent" />
+                  <div className="flex items-start gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-600 to-emerald-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Phone className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">Phone</h3>
-                      <a href="tel:+918952008952" className="text-lg text-primary hover:underline font-medium">
+                      <h3 className="font-bold text-foreground mb-2 text-lg">Phone</h3>
+                      <a href="tel:+918952008952" className="text-lg text-red-600 hover:text-red-700 font-bold transition-colors">
                         +91 8952-00-8952
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="h-7 w-7 text-primary" />
+                  <div className="flex items-start gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Mail className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">Email</h3>
-                      <a href="mailto:ledgercrafter@gmail.com" className="text-lg text-primary hover:underline font-medium">
+                      <h3 className="font-bold text-foreground mb-2 text-lg">Email</h3>
+                      <a href="mailto:ledgercrafter@gmail.com" className="text-lg text-red-600 hover:text-red-700 font-bold transition-colors">
                         ledgercrafter@gmail.com
                       </a>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                      <Clock className="h-7 w-7 text-accent" />
+                  <div className="flex items-start gap-5">
+                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+                      <Clock className="h-8 w-8 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-2">Business Hours</h3>
-                      <p className="text-muted-foreground">
+                      <h3 className="font-bold text-foreground mb-2 text-lg">Business Hours</h3>
+                      <p className="text-gray-700">
                         Monday – Friday: 10 AM – 6 PM<br />
                         Saturday: 11 AM – 4 PM<br />
                         Sunday: Closed
