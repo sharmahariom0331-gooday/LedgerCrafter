@@ -81,49 +81,48 @@ const Header = () => {
             </Link>
 
             {/* Services Mega Dropdown */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <button 
-                className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                  servicesOpen ? "text-primary" : "text-foreground hover:text-primary"
+              <button
+                className={`services-btn flex items-center gap-2 px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-lg ${
+                  servicesOpen ? "text-primary" : "text-foreground"
                 }`}
               >
-                Services 
-                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
+                Services
+                <ChevronDown className={`h-4 w-4 chevron-rotate ${servicesOpen ? "open" : ""}`} />
               </button>
 
               {/* Mega Dropdown Menu */}
-              <div 
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-card border border-border rounded-xl shadow-xl overflow-hidden transition-all duration-300 origin-top ${
-                  servicesOpen 
-                    ? "opacity-100 scale-100 visible" 
-                    : "opacity-0 scale-95 invisible"
+              <div
+                className={`mega-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-card border border-border rounded-xl shadow-2xl overflow-hidden ${
+                  servicesOpen
+                    ? "open"
+                    : "closed"
                 }`}
               >
-                <div className="p-6">
-                  <div className="grid grid-cols-3 gap-2">
-                    {allServices.map((service, index) => (
+                <div className="p-6 bg-gradient-to-br from-card to-card/95">
+                  <div className="grid grid-cols-3 gap-3">
+                    {allServices.map((service) => (
                       <Link
                         key={service.slug}
                         to={service.isCalculator ? `/${service.slug}` : `/services/${service.slug}`}
-                        className="px-3 py-2 text-sm text-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-200 hover:translate-x-1"
-                        style={{ animationDelay: `${index * 20}ms` }}
+                        className="service-item px-4 py-3 text-sm text-foreground rounded-lg transition-all duration-300"
                         onClick={() => setServicesOpen(false)}
                       >
                         {service.name}
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <Link 
-                      to="/services" 
-                      className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:underline"
+                  <div className="mt-4 pt-4 border-t border-border/50">
+                    <Link
+                      to="/services"
+                      className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all duration-300"
                       onClick={() => setServicesOpen(false)}
                     >
-                      View All Services →
+                      View All Services <span className="transition-transform duration-300">→</span>
                     </Link>
                   </div>
                 </div>
