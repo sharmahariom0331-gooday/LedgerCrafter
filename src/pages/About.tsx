@@ -70,28 +70,28 @@ const About = () => {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
             {/* Mission */}
-            <div className="bg-card rounded-2xl p-8 card-shadow animate-fade-in hover:-translate-y-2 transition-transform duration-300">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center mb-6 shadow-lg">
-                <Target className="h-8 w-8 text-primary-foreground" />
+            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-10 shadow-lg hover:shadow-2xl animate-fade-in hover:-translate-y-3 transition-all duration-300 border border-blue-100">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-500 flex items-center justify-center mb-6 shadow-lg">
+                <Target className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Our Mission</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                To empower businesses and individuals by simplifying compliance processes, providing expert guidance, and delivering exceptional value through transparent and efficient services. We aim to be the trusted partner that helps you navigate the complexities of legal and tax requirements with ease.
+              <h3 className="text-3xl font-bold text-foreground mb-5">Our Mission</h3>
+              <p className="text-gray-700 leading-relaxed text-lg">
+                To empower businesses and individuals by simplifying compliance processes, providing expert guidance, and delivering exceptional value through transparent and efficient services.
               </p>
             </div>
 
             {/* Vision */}
-            <div className="bg-card rounded-2xl p-8 card-shadow animate-fade-in hover:-translate-y-2 transition-transform duration-300" style={{ animationDelay: "0.1s" }}>
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent/70 flex items-center justify-center mb-6 shadow-lg">
-                <Eye className="h-8 w-8 text-accent-foreground" />
+            <div className="bg-gradient-to-br from-teal-50 to-green-50 rounded-3xl p-10 shadow-lg hover:shadow-2xl animate-fade-in hover:-translate-y-3 transition-all duration-300 border border-teal-100" style={{ animationDelay: "0.1s" }}>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-500 flex items-center justify-center mb-6 shadow-lg">
+                <Eye className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">Our Vision</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                To become India's most trusted platform for legal, tax, and compliance services. We envision a future where every business, regardless of size, has access to professional-grade compliance support that enables growth and success without the burden of regulatory complexities.
+              <h3 className="text-3xl font-bold text-foreground mb-5">Our Vision</h3>
+              <p className="text-gray-700 leading-relaxed text-lg">
+                To become India's most trusted platform for legal, tax, and compliance services. We envision a future where every business has access to professional-grade compliance support.
               </p>
             </div>
           </div>
