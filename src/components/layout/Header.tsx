@@ -68,17 +68,16 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link
               to="/"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Home
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             {/* Services Mega Dropdown */}
