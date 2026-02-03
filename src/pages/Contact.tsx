@@ -225,15 +225,17 @@ const Contact = () => {
           </div>
 
           {/* Google Map */}
-          <div className="mt-12 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <div className="bg-card rounded-2xl overflow-hidden card-shadow">
-              <div className="p-6 border-b border-border">
-                <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-                  <MapPin className="h-5 w-5 text-primary" />
+          <div className="mt-16 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <div className="bg-white rounded-3xl overflow-hidden shadow-xl border border-gray-200">
+              <div className="p-8 border-b-2 border-gray-100 bg-gradient-to-r from-red-50 to-rose-50">
+                <h3 className="text-2xl font-bold text-foreground flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center">
+                    <MapPin className="h-6 w-6 text-white" />
+                  </div>
                   Find Us on Map
                 </h3>
               </div>
-              <div className="h-[400px] w-full">
+              <div className="h-[450px] w-full">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3494.8676583247473!2d76.60461661505837!3d28.89384938232881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d84f89c6ae5c7%3A0x4f8f8f8f8f8f8f8f!2sNew%20Anaj%20Mandi%2C%20Rohtak%2C%20Haryana%20124001!5e0!3m2!1sen!2sin!4v1704000000000!5m2!1sen!2sin"
                   width="100%"
@@ -243,7 +245,7 @@ const Contact = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   title="LedgerCrafter Office Location"
-                  className="grayscale hover:grayscale-0 transition-all duration-500"
+                  className="hover:opacity-90 transition-opacity duration-300"
                 />
               </div>
             </div>
