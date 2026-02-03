@@ -172,17 +172,38 @@ const Services = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-muted/50">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold text-foreground mb-4">
+      <section className="py-32 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-cta-services" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-cta-services)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto text-center relative z-10 px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in leading-tight">
             Can't Find What You're Looking For?
           </h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-100/80 mb-10 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
             Contact us and our experts will help you with any legal, tax or compliance query.
           </p>
-          <Button variant="hero" size="xl" asChild>
+          <Button
+            size="lg"
+            asChild
+            className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 animate-fade-in"
+            style={{ animationDelay: "0.2s" }}
+          >
             <Link to="/contact">
-              <Phone className="h-5 w-5" />
+              <Phone className="h-5 w-5 mr-2" />
               Get Callback
             </Link>
           </Button>
