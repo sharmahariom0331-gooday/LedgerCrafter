@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import "./Header.css";
 
 // All services for mega dropdown (only services, not pages)
 const allServices = [
@@ -67,63 +68,61 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link
               to="/"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Home
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             {/* Services Mega Dropdown */}
-            <div 
+            <div
               className="relative"
               onMouseEnter={() => setServicesOpen(true)}
               onMouseLeave={() => setServicesOpen(false)}
             >
-              <button 
-                className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                  servicesOpen ? "text-primary" : "text-foreground hover:text-primary"
+              <button
+                className={`services-btn flex items-center gap-2 px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-lg ${
+                  servicesOpen ? "text-primary" : "text-foreground"
                 }`}
               >
-                Services 
-                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${servicesOpen ? "rotate-180" : ""}`} />
+                Services
+                <ChevronDown className={`h-4 w-4 chevron-rotate ${servicesOpen ? "open" : ""}`} />
               </button>
 
               {/* Mega Dropdown Menu */}
-              <div 
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-card border border-border rounded-xl shadow-xl overflow-hidden transition-all duration-300 origin-top ${
-                  servicesOpen 
-                    ? "opacity-100 scale-100 visible" 
-                    : "opacity-0 scale-95 invisible"
+              <div
+                className={`mega-dropdown absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] bg-card border border-border rounded-xl shadow-2xl overflow-hidden ${
+                  servicesOpen
+                    ? "open"
+                    : "closed"
                 }`}
               >
-                <div className="p-6">
-                  <div className="grid grid-cols-3 gap-2">
-                    {allServices.map((service, index) => (
+                <div className="p-6 bg-gradient-to-br from-card to-card/95">
+                  <div className="grid grid-cols-3 gap-3">
+                    {allServices.map((service) => (
                       <Link
                         key={service.slug}
                         to={service.isCalculator ? `/${service.slug}` : `/services/${service.slug}`}
-                        className="px-3 py-2 text-sm text-foreground hover:text-primary hover:bg-primary/5 rounded-lg transition-all duration-200 hover:translate-x-1"
-                        style={{ animationDelay: `${index * 20}ms` }}
+                        className="service-item px-4 py-3 text-sm text-foreground rounded-lg transition-all duration-300"
                         onClick={() => setServicesOpen(false)}
                       >
                         {service.name}
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <Link 
-                      to="/services" 
-                      className="inline-flex items-center gap-2 text-primary font-medium text-sm hover:underline"
+                  <div className="mt-4 pt-4 border-t border-border/50">
+                    <Link
+                      to="/services"
+                      className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all duration-300"
                       onClick={() => setServicesOpen(false)}
                     >
-                      View All Services →
+                      View All Services <span className="transition-transform duration-300">→</span>
                     </Link>
                   </div>
                 </div>
@@ -132,58 +131,59 @@ const Header = () => {
 
             <Link
               to="/blog"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/blog") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/blog")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Blog
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/about"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/about") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/about")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               About
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/faqs"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/faqs") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/faqs")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               FAQs
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/contact"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/contact") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/contact")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Contact
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
           </nav>
 
           {/* Desktop CTA Button */}
           <div className="hidden lg:flex items-center">
-            <Button variant="hero" size="default" asChild className="shadow-lg hover:shadow-xl transition-shadow">
+            <Button
+              variant="hero"
+              size="default"
+              asChild
+              className="cta-button shadow-lg hover:shadow-2xl transition-all duration-300 font-semibold"
+            >
               <Link to="/contact">
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>
@@ -201,54 +201,64 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <nav className="lg:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-1">
+          <nav className="lg:hidden mobile-nav py-4 border-t border-border">
+            <div className="flex flex-col gap-2">
               <Link
                 to="/"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Home
               </Link>
               <Link
                 to="/services"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className="px-4 py-3 rounded-lg text-sm font-semibold text-foreground hover:bg-muted transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 Services
               </Link>
               <Link
                 to="/blog"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/blog") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Blog
               </Link>
               <Link
                 to="/about"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/about") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 About
               </Link>
               <Link
                 to="/faqs"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/faqs") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 FAQs
               </Link>
               <Link
                 to="/contact"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/contact") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Contact
               </Link>
               <div className="pt-3 px-4">
-                <Button variant="hero" className="w-full" asChild>
+                <Button variant="hero" className="w-full font-semibold" asChild>
                   <Link to="/contact" onClick={() => setIsOpen(false)}>
-                    <Phone className="h-4 w-4" />
+                    <Phone className="h-4 w-4 mr-2" />
                     Talk to an Expert
                   </Link>
                 </Button>

@@ -83,43 +83,58 @@ const FAQs = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative hero-gradient py-20 overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDR2NGgtNHpNNDAgMzBoNHY0aC00ek0yOCAyOGg0djRoLTR6TTMyIDI0aDR2NGgtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
-        <div className="container mx-auto text-center relative z-10">
-          <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-6 animate-fade-in">
-            <HelpCircle className="h-10 w-10 text-primary-foreground" />
+      <section className="relative bg-gradient-to-br from-amber-900 via-orange-900 to-slate-800 py-32 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-faq" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-faq)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto text-center relative z-10 px-4">
+          <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center mx-auto mb-8 animate-fade-in shadow-lg">
+            <HelpCircle className="h-12 w-12 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in leading-tight tracking-tight" style={{ animationDelay: "0.1s" }}>
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <p className="text-xl md:text-2xl text-orange-100/80 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
             Find quick answers to common questions about registrations, compliance, documents, timelines and processes.
           </p>
         </div>
       </section>
 
       {/* FAQ Categories */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
-          <div className="max-w-4xl mx-auto space-y-16">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-orange-50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto space-y-20">
             {faqCategories.map((category, catIndex) => (
               <div key={catIndex} className="animate-fade-in" style={{ animationDelay: `${catIndex * 0.1}s` }}>
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="text-4xl">{category.icon}</span>
-                  <h2 className="text-2xl md:text-3xl font-bold text-foreground">{category.title}</h2>
+                <div className="flex items-center gap-5 mb-10 pb-6 border-b-2 border-gray-200">
+                  <span className="text-5xl drop-shadow-lg">{category.icon}</span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">{category.title}</h2>
                 </div>
-                <Accordion type="single" collapsible className="space-y-4">
+                <Accordion type="single" collapsible className="space-y-5">
                   {category.faqs.map((faq, faqIndex) => (
                     <AccordionItem
                       key={faqIndex}
                       value={`cat-${catIndex}-faq-${faqIndex}`}
-                      className="bg-card rounded-xl px-6 border-0 card-shadow hover:card-shadow-hover transition-shadow"
+                      className="bg-white rounded-2xl px-8 py-2 border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300"
                     >
-                      <AccordionTrigger className="text-left font-semibold hover:no-underline py-6 text-foreground">
-                        {faq.q}
+                      <AccordionTrigger className="text-left font-bold hover:no-underline py-6 text-foreground text-lg">
+                        <span className="text-orange-600 mr-3">Q.</span>{faq.q}
                       </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground pb-6 leading-relaxed">
-                        {faq.a}
+                      <AccordionContent className="text-gray-700 pb-6 leading-relaxed text-base">
+                        <span className="text-orange-600 font-bold">A.</span> {faq.a}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
@@ -131,18 +146,39 @@ const FAQs = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto text-center">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in">
+      <section className="py-32 bg-gradient-to-br from-slate-900 via-orange-900 to-slate-800 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-cta-faq" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-cta-faq)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto text-center relative z-10 px-4">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in leading-tight">
               Still Have Questions?
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <p className="text-xl md:text-2xl text-orange-100/80 mb-10 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               Our experts are ready to help. Contact us for personalized assistance with your specific queries.
             </p>
-            <Button variant="hero" size="xl" asChild className="shadow-xl hover:shadow-2xl transition-shadow animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <Button
+              size="lg"
+              asChild
+              className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 animate-fade-in"
+              style={{ animationDelay: "0.2s" }}
+            >
               <Link to="/contact">
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>

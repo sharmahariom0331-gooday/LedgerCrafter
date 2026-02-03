@@ -65,41 +65,55 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-background via-background to-muted/30 py-20 lg:py-28 overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+    <section className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 py-24 lg:py-32 overflow-hidden">
+      {/* Premium Background with pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100" height="100" fill="url(#grid)" />
+        </svg>
+      </div>
+
+      {/* Decorative gradient blobs */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute top-20 left-1/4 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+      <div className="absolute bottom-40 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
       
       <div className="container mx-auto relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 animate-fade-in">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-100 text-sm font-semibold mb-6 animate-fade-in backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
             India's Trusted Legal & Tax Platform
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 animate-fade-in leading-tight">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-fade-in leading-tight tracking-tight">
             Empowering India's{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-teal-400 bg-clip-text text-transparent">
               Growth
             </span>
           </h1>
-          
+
           {/* Subheading */}
-          <p className="text-xl md:text-2xl text-accent font-medium italic mb-3 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <p className="text-2xl md:text-3xl text-cyan-200 font-semibold italic mb-4 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             Supporting One Business Every Hour
           </p>
-          
-          <p className="text-muted-foreground text-lg mb-8 animate-fade-in" style={{ animationDelay: "0.15s" }}>
+
+          <p className="text-cyan-100/80 text-lg md:text-xl mb-10 animate-fade-in max-w-2xl mx-auto" style={{ animationDelay: "0.15s" }}>
             Professional legal, tax & compliance services for businesses across India
           </p>
 
           {/* Search Bar */}
-          <div className="max-w-xl mx-auto mb-8 animate-fade-in relative" style={{ animationDelay: "0.2s" }}>
-            <form onSubmit={handleSearch} className="relative flex">
+          <div className="max-w-2xl mx-auto mb-10 animate-fade-in relative" style={{ animationDelay: "0.2s" }}>
+            <form onSubmit={handleSearch} className="relative flex gap-2">
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-cyan-300" />
                 <Input
                   type="text"
                   placeholder="Search for services..."
@@ -110,12 +124,12 @@ const HeroSection = () => {
                   }}
                   onFocus={() => searchQuery.length > 0 && setShowSuggestions(true)}
                   onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                  className="w-full h-14 pl-12 pr-4 rounded-l-xl border-2 border-r-0 border-muted bg-card text-foreground text-lg shadow-lg focus:border-primary transition-colors"
+                  className="w-full h-16 pl-14 pr-6 rounded-2xl border-2 border-cyan-400/30 bg-white/10 backdrop-blur-md text-white text-lg shadow-2xl focus:border-cyan-400 transition-all placeholder:text-white/50"
                 />
               </div>
               <Button
                 type="submit"
-                className="h-14 px-8 rounded-l-none rounded-r-xl bg-primary hover:bg-primary/90 text-primary-foreground text-lg font-medium shadow-lg"
+                className="h-16 px-10 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-lg font-semibold shadow-2xl transition-all duration-300 hover:shadow-cyan-500/50"
               >
                 Search
               </Button>
@@ -123,15 +137,15 @@ const HeroSection = () => {
             
             {/* Search Suggestions */}
             {showSuggestions && filteredServices.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto animate-fade-in">
+              <div className="absolute top-full left-0 right-0 mt-4 bg-slate-800/95 border border-cyan-400/20 rounded-2xl shadow-2xl z-50 max-h-80 overflow-y-auto animate-fade-in backdrop-blur-md">
                 {filteredServices.slice(0, 8).map((service) => (
                   <Link
                     key={service.slug}
                     to={`/services/${service.slug}`}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-muted transition-colors text-left text-foreground border-b border-border/50 last:border-0"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/20 transition-colors text-left text-cyan-100 border-b border-cyan-400/10 last:border-0"
                     onClick={() => setShowSuggestions(false)}
                   >
-                    <Search className="h-4 w-4 text-muted-foreground" />
+                    <Search className="h-4 w-4 text-cyan-400" />
                     {service.name}
                   </Link>
                 ))}
@@ -140,31 +154,42 @@ const HeroSection = () => {
           </div>
 
           {/* Popular Services */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <span className="text-muted-foreground font-medium py-2">Popular:</span>
-            {popularServices.map((service) => (
+          <div className="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <span className="text-cyan-200/70 font-semibold py-2">Popular:</span>
+            {popularServices.map((service, idx) => (
               <Link
                 key={service.slug}
                 to={`/services/${service.slug}`}
-                className="px-5 py-2.5 rounded-full bg-card border border-border text-foreground text-sm font-medium hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                className="px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-cyan-400/30 text-cyan-100 text-sm font-semibold hover:bg-cyan-500/30 hover:border-cyan-400/60 transition-all duration-300 shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1"
+                style={{ animationDelay: `${0.35 + idx * 0.05}s` }}
               >
                 {service.name}
               </Link>
             ))}
           </div>
 
-          {/* CTA Buttons - Full Width */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-xl mx-auto animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <Button variant="hero" size="xl" className="flex-1 w-full shadow-xl hover:shadow-2xl transition-shadow" asChild>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.5s" }}>
+            <Button
+              variant="default"
+              size="lg"
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold text-lg shadow-2xl hover:shadow-cyan-500/50 transition-all duration-300 py-7 px-8"
+              asChild
+            >
               <Link to="/contact">
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>
-            <Button variant="outline" size="xl" className="flex-1 w-full border-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-2 border-cyan-400/50 text-white hover:bg-cyan-500/20 hover:border-cyan-400 text-lg font-semibold shadow-lg transition-all duration-300 py-7 px-8"
+              asChild
+            >
               <Link to="/services">
                 Explore Services
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 ml-2" />
               </Link>
             </Button>
           </div>

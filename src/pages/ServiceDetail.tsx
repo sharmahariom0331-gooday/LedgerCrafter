@@ -8,9 +8,17 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Phone, CheckCircle, FileText, Clock, Shield } from "lucide-react";
+import { Phone, CheckCircle, FileText, Clock, Shield, Star, Zap, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+
+// Import service images
+import serviceCompanyImg from "@/assets/images/service-company-registration.jpg";
+import serviceGstImg from "@/assets/images/service-gst-registration.jpg";
+import serviceTrademarkImg from "@/assets/images/service-trademark.jpg";
+import serviceAccountingImg from "@/assets/images/service-accounting.jpg";
+import serviceDscImg from "@/assets/images/service-dsc.jpg";
+import serviceFssaiImg from "@/assets/images/service-fssai.jpg";
 
 const servicesData: Record<string, {
   title: string;
@@ -20,12 +28,16 @@ const servicesData: Record<string, {
   documents: string[];
   process: string[];
   faqs: { q: string; a: string }[];
+  image?: string;
+  benefits?: string[];
 }> = {
   "company-registration": {
     title: "Company Registration",
     subtitle: "Register your business with complete legal compliance",
     description: "Register your Pvt Ltd, LLP, OPC or Partnership firm with expert support. We handle name approval, DSC, DIN and complete incorporation process.",
+    image: serviceCompanyImg,
     overview: "Company registration is the legal process of incorporating your business as a separate legal entity. Whether you're starting a Private Limited Company, LLP, OPC or Partnership, we guide you through the entire process with expert documentation and filing support.",
+    benefits: ["Separate legal identity for your business", "Limited liability protection", "Easy access to funding and credit", "Tax benefits and deductions", "Professional credibility"],
     documents: ["PAN Card of all directors/partners", "Aadhaar Card", "Passport size photographs", "Address proof (utility bill)", "Registered office address proof", "NOC from property owner"],
     process: ["Name reservation and approval", "DSC and DIN application", "Drafting MOA and AOA", "Filing incorporation documents", "Certificate of incorporation"],
     faqs: [
@@ -38,7 +50,9 @@ const servicesData: Record<string, {
     title: "GST Registration",
     subtitle: "Get your GST number quickly and hassle-free",
     description: "Get your GST number quickly with expert documentation and filing support. We ensure accurate application and timely approval.",
+    image: serviceGstImg,
     overview: "GST registration is mandatory for businesses with turnover above the threshold limit. We help you with document preparation, application filing and obtaining your GSTIN within the shortest possible time.",
+    benefits: ["Legal compliance and authorization", "Claim Input Tax Credit (ITC)", "Business credibility and trust", "Reduce tax liability legally", "E-commerce platform eligibility"],
     documents: ["PAN Card of business/proprietor", "Aadhaar Card", "Business address proof", "Bank statement/cancelled cheque", "Photographs", "Constitution document"],
     process: ["Document verification", "Application preparation", "Filing on GST portal", "ARN generation", "GSTIN allotment"],
     faqs: [
@@ -51,7 +65,9 @@ const servicesData: Record<string, {
     title: "Trademark Registration",
     subtitle: "Protect your brand identity legally",
     description: "Protect your brand identity with trademark registration and monitoring. We handle search, filing and follow-up with the registry.",
+    image: serviceTrademarkImg,
     overview: "Trademark registration protects your brand name, logo or slogan from unauthorized use. We conduct thorough search, prepare application and handle the complete registration process.",
+    benefits: ["Exclusive brand ownership and rights", "Legal protection nationwide", "Brand value and reputation", "Prevent counterfeit products", "Franchise opportunity"],
     documents: ["Logo/brand name details", "Applicant identity proof", "Business proof", "Description of goods/services", "Power of Attorney"],
     process: ["Trademark search", "Application drafting", "Filing with registry", "Examination and objection handling", "Registration certificate"],
     faqs: [
@@ -64,7 +80,9 @@ const servicesData: Record<string, {
     title: "Digital Signature Certificate",
     subtitle: "Class 3 DSC for all official filings",
     description: "Get DSC Class 3 quickly with a fully online process and expert support. We help you with documentation, application filing and smooth issuance.",
+    image: serviceDscImg,
     overview: "Digital Signature Certificate (DSC) is the electronic equivalent of physical signature. Class 3 DSC is required for GST filings, MCA filings, e-tendering and other official processes.",
+    benefits: ["Legal equivalent of handwritten signature", "Required for GST and MCA filings", "E-tender participation", "Secure document signing", "Instant online verification"],
     documents: ["PAN Card", "Aadhaar Card", "Passport size photograph", "Video verification"],
     process: ["Application form filling", "Document upload", "Video verification", "DSC generation", "Download and setup"],
     faqs: [
@@ -77,7 +95,9 @@ const servicesData: Record<string, {
     title: "FSSAI License",
     subtitle: "Food license for your food business",
     description: "Get the right FSSAI license—Basic, State or Central—based on your turnover and business type. Fast filing and secure approval support.",
+    image: serviceFssaiImg,
     overview: "FSSAI license is mandatory for all food businesses in India. We help you identify the right license type, prepare documents and file application for quick approval.",
+    benefits: ["Legal food business operation", "Consumer safety compliance", "Export market access", "Insurance eligibility", "Retail and e-commerce ready"],
     documents: ["Identity proof", "Business proof", "Address proof", "Food safety plan", "NOC from local authority", "List of food products"],
     process: ["Eligibility assessment", "Document preparation", "Application filing", "Inspection (if required)", "License issuance"],
     faqs: [
@@ -155,7 +175,9 @@ const servicesData: Record<string, {
     title: "Accounting & Book-keeping",
     subtitle: "Keep your books accurate and audit-ready",
     description: "Get accurate bookkeeping and monthly accounting support. We maintain records, organize invoices and keep accounts audit-ready.",
+    image: serviceAccountingImg,
     overview: "Proper bookkeeping is essential for business success. We provide comprehensive accounting services including transaction recording, reconciliation and financial reporting.",
+    benefits: ["Accurate financial records", "Tax compliance readiness", "Business insights and reports", "Audit trail maintenance", "Financial decision support"],
     documents: ["Bank statements", "Sales invoices", "Purchase bills", "Expense receipts", "Loan documents", "Previous records"],
     process: ["Data collection", "Transaction recording", "Bank reconciliation", "Monthly reports", "Year-end closing"],
     faqs: [
@@ -237,29 +259,90 @@ const ServiceDetail = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="hero-gradient py-16">
-        <div className="container mx-auto">
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-              {service.title}
-            </h1>
-            <p className="text-xl text-primary-foreground/80 mb-6">
-              {service.subtitle}
-            </p>
-            <p className="text-primary-foreground/70 mb-8">
-              {service.description}
-            </p>
-            <Button variant="hero" size="lg" asChild>
-              <a href="#lead-form">
-                <Phone className="h-5 w-5" />
-                Get Started
-              </a>
-            </Button>
+      <section className="relative bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-800 py-24 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-detail" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-detail)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto relative z-10 px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="animate-fade-in">
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
+                {service.title}
+              </h1>
+              <p className="text-2xl text-blue-200 font-semibold mb-6">
+                {service.subtitle}
+              </p>
+              <p className="text-lg text-blue-100/80 mb-8 leading-relaxed">
+                {service.description}
+              </p>
+              <Button
+                size="lg"
+                asChild
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-2xl px-8 py-6 text-lg shadow-lg hover:shadow-2xl transition-all"
+              >
+                <a href="#lead-form">
+                  <Phone className="h-5 w-5 mr-2" />
+                  Get Started
+                </a>
+              </Button>
+            </div>
+
+            {/* Service Image */}
+            {service.image && (
+              <div className="relative animate-fade-in" style={{ animationDelay: "0.2s" }}>
+                <div className="absolute -inset-6 bg-gradient-to-br from-blue-500/30 to-indigo-500/30 rounded-3xl blur-3xl" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="relative rounded-3xl shadow-2xl w-full h-auto"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <div className="container mx-auto py-12">
+      {/* Benefits Section */}
+      {service.benefits && (
+        <section className="py-20 bg-gradient-to-br from-background via-background to-blue-50">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Why Choose This Service?</h2>
+              <p className="text-xl text-gray-600 max-w-3xl mx-auto">Key benefits that will help your business grow and succeed</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+              {service.benefits.map((benefit, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 animate-fade-in hover:-translate-y-2 border border-gray-100"
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center mb-4 shadow-lg">
+                    <Star className="h-6 w-6 text-white" />
+                  </div>
+                  <p className="font-semibold text-foreground text-center">{benefit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="container mx-auto py-12 px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
