@@ -210,18 +210,38 @@ const About = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 hero-gradient relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0aDR2NGgtNHpNNDAgMzBoNHY0aC00ek0yOCAyOGg0djRoLTR6TTMyIDI0aDR2NGgtNHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-30" />
-        <div className="container mx-auto text-center relative z-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4 animate-fade-in">
+      <section className="py-32 bg-gradient-to-br from-slate-900 via-teal-900 to-slate-800 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-cta" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-cta)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-green-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto text-center relative z-10 px-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in leading-tight">
             Ready to Get Started?
           </h2>
-          <p className="text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <p className="text-xl md:text-2xl text-teal-100/80 mb-10 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.1s" }}>
             Connect with us today to set your financials right! Our experts are ready to help.
           </p>
-          <Button variant="hero" size="xl" asChild className="shadow-xl hover:shadow-2xl transition-shadow animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <Button
+            size="lg"
+            asChild
+            className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl hover:shadow-cyan-500/50 transition-all duration-300 animate-fade-in"
+            style={{ animationDelay: "0.2s" }}
+          >
             <Link to="/contact">
-              <Phone className="h-5 w-5" />
+              <Phone className="h-5 w-5 mr-2" />
               Speak to an Expert
             </Link>
           </Button>
