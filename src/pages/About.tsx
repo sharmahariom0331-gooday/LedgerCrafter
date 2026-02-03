@@ -99,33 +99,33 @@ const About = () => {
       </section>
 
       {/* What We Do */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-blue-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
               What We Do
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Comprehensive solutions across all aspects of business compliance
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
             {[
-              { icon: CheckCircle, title: "Accounting & Audit", desc: "Comprehensive bookkeeping, financial reporting, reconciliation and audit support for businesses of all sizes", color: "from-blue-500 to-blue-600" },
-              { icon: Zap, title: "Tax Services", desc: "GST registration, filing, income tax, TDS compliance, corporate tax planning and notice handling", color: "from-emerald-500 to-emerald-600" },
-              { icon: Users, title: "Corporate Secretarial", desc: "Company registration, LLP formation, annual filings, ROC compliance and secretarial management", color: "from-purple-500 to-purple-600" },
-              { icon: Shield, title: "Legal Advisory", desc: "Trademark registration, contracts drafting, legal documentation, agreements and property deeds", color: "from-orange-500 to-orange-600" },
+              { icon: CheckCircle, title: "Accounting & Audit", desc: "Comprehensive bookkeeping, financial reporting, reconciliation and audit support", color: "from-blue-600 to-blue-500" },
+              { icon: Zap, title: "Tax Services", desc: "GST registration, filing, income tax, TDS compliance and corporate tax planning", color: "from-emerald-600 to-emerald-500" },
+              { icon: Users, title: "Corporate Secretarial", desc: "Company registration, LLP formation, annual filings and ROC compliance", color: "from-purple-600 to-purple-500" },
+              { icon: Shield, title: "Legal Advisory", desc: "Trademark registration, contracts drafting and legal documentation services", color: "from-orange-600 to-orange-500" },
             ].map((service, index) => (
-              <div 
-                key={service.title} 
-                className="bg-card rounded-2xl p-6 card-shadow hover:card-shadow-hover transition-all duration-300 animate-fade-in hover:-translate-y-2 group"
+              <div
+                key={service.title}
+                className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 animate-fade-in hover:-translate-y-3 group border border-gray-100"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                  <service.icon className="h-7 w-7 text-white" />
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.color} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  <service.icon className="h-8 w-8 text-white" />
                 </div>
-                <h3 className="font-bold text-foreground mb-2">{service.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{service.desc}</p>
+                <h3 className="font-bold text-foreground mb-3 text-lg">{service.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{service.desc}</p>
               </div>
             ))}
           </div>
