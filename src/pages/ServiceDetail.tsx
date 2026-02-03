@@ -8,9 +8,17 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Phone, CheckCircle, FileText, Clock, Shield } from "lucide-react";
+import { Phone, CheckCircle, FileText, Clock, Shield, Star, Zap, TrendingUp } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+
+// Import service images
+import serviceCompanyImg from "@/assets/images/service-company-registration.jpg";
+import serviceGstImg from "@/assets/images/service-gst-registration.jpg";
+import serviceTrademarkImg from "@/assets/images/service-trademark.jpg";
+import serviceAccountingImg from "@/assets/images/service-accounting.jpg";
+import serviceDscImg from "@/assets/images/service-dsc.jpg";
+import serviceFssaiImg from "@/assets/images/service-fssai.jpg";
 
 const servicesData: Record<string, {
   title: string;
