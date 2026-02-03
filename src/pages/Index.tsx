@@ -1,6 +1,5 @@
 import Layout from "@/components/layout/Layout";
 import HeroSection from "@/components/home/HeroSection";
-import CategoryCards from "@/components/home/CategoryCards";
 import FeaturedServices from "@/components/home/FeaturedServices";
 import ServicesGrid from "@/components/home/ServicesGrid";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
@@ -11,7 +10,6 @@ const Index = () => {
   return (
     <Layout>
       <HeroSection />
-      <CategoryCards />
       <FeaturedServices />
       <ServicesGrid />
       <WhyChooseUs />
