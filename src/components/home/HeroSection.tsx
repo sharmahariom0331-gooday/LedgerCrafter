@@ -154,31 +154,42 @@ const HeroSection = () => {
           </div>
 
           {/* Popular Services */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <span className="text-muted-foreground font-medium py-2">Popular:</span>
-            {popularServices.map((service) => (
+          <div className="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <span className="text-cyan-200/70 font-semibold py-2">Popular:</span>
+            {popularServices.map((service, idx) => (
               <Link
                 key={service.slug}
                 to={`/services/${service.slug}`}
-                className="px-5 py-2.5 rounded-full bg-card border border-border text-foreground text-sm font-medium hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                className="px-5 py-3 rounded-full bg-white/10 backdrop-blur-md border border-cyan-400/30 text-cyan-100 text-sm font-semibold hover:bg-cyan-500/30 hover:border-cyan-400/60 transition-all duration-300 shadow-lg hover:shadow-cyan-500/30 hover:-translate-y-1"
+                style={{ animationDelay: `${0.35 + idx * 0.05}s` }}
               >
                 {service.name}
               </Link>
             ))}
           </div>
 
-          {/* CTA Buttons - Full Width */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-xl mx-auto animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <Button variant="hero" size="xl" className="flex-1 w-full shadow-xl hover:shadow-2xl transition-shadow" asChild>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.5s" }}>
+            <Button
+              variant="default"
+              size="lg"
+              className="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold text-lg shadow-2xl hover:shadow-cyan-500/50 transition-all duration-300 py-7 px-8"
+              asChild
+            >
               <Link to="/contact">
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>
-            <Button variant="outline" size="xl" className="flex-1 w-full border-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-2 border-cyan-400/50 text-white hover:bg-cyan-500/20 hover:border-cyan-400 text-lg font-semibold shadow-lg transition-all duration-300 py-7 px-8"
+              asChild
+            >
               <Link to="/services">
                 Explore Services
-                <ArrowRight className="h-5 w-5" />
+                <ArrowRight className="h-5 w-5 ml-2" />
               </Link>
             </Button>
           </div>
