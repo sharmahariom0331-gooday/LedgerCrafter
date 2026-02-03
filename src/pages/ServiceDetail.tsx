@@ -35,7 +35,9 @@ const servicesData: Record<string, {
     title: "Company Registration",
     subtitle: "Register your business with complete legal compliance",
     description: "Register your Pvt Ltd, LLP, OPC or Partnership firm with expert support. We handle name approval, DSC, DIN and complete incorporation process.",
+    image: serviceCompanyImg,
     overview: "Company registration is the legal process of incorporating your business as a separate legal entity. Whether you're starting a Private Limited Company, LLP, OPC or Partnership, we guide you through the entire process with expert documentation and filing support.",
+    benefits: ["Separate legal identity for your business", "Limited liability protection", "Easy access to funding and credit", "Tax benefits and deductions", "Professional credibility"],
     documents: ["PAN Card of all directors/partners", "Aadhaar Card", "Passport size photographs", "Address proof (utility bill)", "Registered office address proof", "NOC from property owner"],
     process: ["Name reservation and approval", "DSC and DIN application", "Drafting MOA and AOA", "Filing incorporation documents", "Certificate of incorporation"],
     faqs: [
