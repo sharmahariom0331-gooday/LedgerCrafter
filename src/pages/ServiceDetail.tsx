@@ -50,7 +50,9 @@ const servicesData: Record<string, {
     title: "GST Registration",
     subtitle: "Get your GST number quickly and hassle-free",
     description: "Get your GST number quickly with expert documentation and filing support. We ensure accurate application and timely approval.",
+    image: serviceGstImg,
     overview: "GST registration is mandatory for businesses with turnover above the threshold limit. We help you with document preparation, application filing and obtaining your GSTIN within the shortest possible time.",
+    benefits: ["Legal compliance and authorization", "Claim Input Tax Credit (ITC)", "Business credibility and trust", "Reduce tax liability legally", "E-commerce platform eligibility"],
     documents: ["PAN Card of business/proprietor", "Aadhaar Card", "Business address proof", "Bank statement/cancelled cheque", "Photographs", "Constitution document"],
     process: ["Document verification", "Application preparation", "Filing on GST portal", "ARN generation", "GSTIN allotment"],
     faqs: [
