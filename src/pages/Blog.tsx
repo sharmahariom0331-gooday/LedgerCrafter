@@ -171,56 +171,64 @@ const Blog = () => {
       </section>
 
       {/* Blog Grid */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-blue-50">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {displayedPosts.map((post, index) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-card rounded-2xl overflow-hidden card-shadow hover:card-shadow-hover transition-all duration-500 animate-fade-in hover:-translate-y-2"
+                className="group bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 animate-fade-in hover:-translate-y-3"
                 style={{ animationDelay: `${(index % 6) * 0.1}s` }}
               >
                 {/* Blog Image */}
-                <div className="relative h-52 overflow-hidden">
+                <div className="relative h-56 overflow-hidden bg-gradient-to-br from-gray-200 to-gray-300">
                   <img
                     src={post.image}
                     alt={post.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+
                   {/* Category Badge */}
                   <div className="absolute top-4 left-4">
-                    <span className="px-4 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-lg">
+                    <span className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold shadow-lg uppercase tracking-wide">
                       {post.category}
                     </span>
                   </div>
                 </div>
-                
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2">
+
+                <div className="p-7">
+                  <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-blue-600 transition-colors line-clamp-2 leading-tight">
                     {post.title}
                   </h3>
-                  
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+
+                  <p className="text-gray-600 text-base mb-5 line-clamp-2 leading-relaxed">
                     {post.excerpt}
                   </p>
-                  
-                  <div className="flex items-center justify-between text-xs text-muted-foreground pt-4 border-t border-border">
-                    <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5" />
-                        {post.date}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock className="h-3.5 w-3.5" />
-                        {post.readTime}
-                      </span>
+
+                  <div className="flex flex-col gap-4 pt-4 border-t border-gray-200">
+                    <div className="flex items-center justify-between text-sm text-gray-500">
+                      <div className="flex items-center gap-4">
+                        <span className="flex items-center gap-1.5">
+                          <Calendar className="h-4 w-4 text-purple-600" />
+                          {post.date}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="h-4 w-4 text-blue-600" />
+                          {post.readTime}
+                        </span>
+                      </div>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
+                    <div className="flex items-center gap-2 text-blue-600 font-semibold group-hover:gap-3 transition-all duration-300">
+                      Read Article
+                      <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                    </div>
                   </div>
                 </div>
+
+                {/* Gradient bottom border */}
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-600 via-blue-600 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </Link>
             ))}
           </div>
