@@ -65,7 +65,9 @@ const servicesData: Record<string, {
     title: "Trademark Registration",
     subtitle: "Protect your brand identity legally",
     description: "Protect your brand identity with trademark registration and monitoring. We handle search, filing and follow-up with the registry.",
+    image: serviceTrademarkImg,
     overview: "Trademark registration protects your brand name, logo or slogan from unauthorized use. We conduct thorough search, prepare application and handle the complete registration process.",
+    benefits: ["Exclusive brand ownership and rights", "Legal protection nationwide", "Brand value and reputation", "Prevent counterfeit products", "Franchise opportunity"],
     documents: ["Logo/brand name details", "Applicant identity proof", "Business proof", "Description of goods/services", "Power of Attorney"],
     process: ["Trademark search", "Application drafting", "Filing with registry", "Examination and objection handling", "Registration certificate"],
     faqs: [
