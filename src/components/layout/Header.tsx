@@ -176,9 +176,14 @@ const Header = () => {
 
           {/* Desktop CTA Button */}
           <div className="hidden lg:flex items-center">
-            <Button variant="hero" size="default" asChild className="shadow-lg hover:shadow-xl transition-shadow">
+            <Button
+              variant="hero"
+              size="default"
+              asChild
+              className="cta-button shadow-lg hover:shadow-2xl transition-all duration-300 font-semibold"
+            >
               <Link to="/contact">
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>
