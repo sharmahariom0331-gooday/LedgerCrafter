@@ -175,7 +175,9 @@ const servicesData: Record<string, {
     title: "Accounting & Book-keeping",
     subtitle: "Keep your books accurate and audit-ready",
     description: "Get accurate bookkeeping and monthly accounting support. We maintain records, organize invoices and keep accounts audit-ready.",
+    image: serviceAccountingImg,
     overview: "Proper bookkeeping is essential for business success. We provide comprehensive accounting services including transaction recording, reconciliation and financial reporting.",
+    benefits: ["Accurate financial records", "Tax compliance readiness", "Business insights and reports", "Audit trail maintenance", "Financial decision support"],
     documents: ["Bank statements", "Sales invoices", "Purchase bills", "Expense receipts", "Loan documents", "Previous records"],
     process: ["Data collection", "Transaction recording", "Bank reconciliation", "Monthly reports", "Year-end closing"],
     faqs: [
