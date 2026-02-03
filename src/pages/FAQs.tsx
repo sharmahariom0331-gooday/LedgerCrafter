@@ -146,18 +146,39 @@ const FAQs = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto text-center">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in">
+      <section className="py-32 bg-gradient-to-br from-slate-900 via-orange-900 to-slate-800 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-cta-faq" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-cta-faq)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto text-center relative z-10 px-4">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 animate-fade-in leading-tight">
               Still Have Questions?
             </h2>
-            <p className="text-lg text-muted-foreground mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <p className="text-xl md:text-2xl text-orange-100/80 mb-10 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               Our experts are ready to help. Contact us for personalized assistance with your specific queries.
             </p>
-            <Button variant="hero" size="xl" asChild className="shadow-xl hover:shadow-2xl transition-shadow animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            <Button
+              size="lg"
+              asChild
+              className="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-lg px-10 py-7 rounded-2xl shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 animate-fade-in"
+              style={{ animationDelay: "0.2s" }}
+            >
               <Link to="/contact">
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5 mr-2" />
                 Talk to an Expert
               </Link>
             </Button>
