@@ -201,54 +201,64 @@ const Header = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <nav className="lg:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-1">
+          <nav className="lg:hidden mobile-nav py-4 border-t border-border">
+            <div className="flex flex-col gap-2">
               <Link
                 to="/"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Home
               </Link>
               <Link
                 to="/services"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className="px-4 py-3 rounded-lg text-sm font-semibold text-foreground hover:bg-muted transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 Services
               </Link>
               <Link
                 to="/blog"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/blog") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Blog
               </Link>
               <Link
                 to="/about"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/about") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 About
               </Link>
               <Link
                 to="/faqs"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/faqs") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 FAQs
               </Link>
               <Link
                 to="/contact"
-                className="px-4 py-3 rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                className={`px-4 py-3 rounded-lg text-sm font-semibold transition-all duration-300 ${
+                  isActive("/contact") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
+                }`}
                 onClick={() => setIsOpen(false)}
               >
                 Contact
               </Link>
               <div className="pt-3 px-4">
-                <Button variant="hero" className="w-full" asChild>
+                <Button variant="hero" className="w-full font-semibold" asChild>
                   <Link to="/contact" onClick={() => setIsOpen(false)}>
-                    <Phone className="h-4 w-4" />
+                    <Phone className="h-4 w-4 mr-2" />
                     Talk to an Expert
                   </Link>
                 </Button>
