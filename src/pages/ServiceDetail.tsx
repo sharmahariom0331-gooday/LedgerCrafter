@@ -80,7 +80,9 @@ const servicesData: Record<string, {
     title: "Digital Signature Certificate",
     subtitle: "Class 3 DSC for all official filings",
     description: "Get DSC Class 3 quickly with a fully online process and expert support. We help you with documentation, application filing and smooth issuance.",
+    image: serviceDscImg,
     overview: "Digital Signature Certificate (DSC) is the electronic equivalent of physical signature. Class 3 DSC is required for GST filings, MCA filings, e-tendering and other official processes.",
+    benefits: ["Legal equivalent of handwritten signature", "Required for GST and MCA filings", "E-tender participation", "Secure document signing", "Instant online verification"],
     documents: ["PAN Card", "Aadhaar Card", "Passport size photograph", "Video verification"],
     process: ["Application form filling", "Document upload", "Video verification", "DSC generation", "Download and setup"],
     faqs: [
