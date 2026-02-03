@@ -235,23 +235,23 @@ const Blog = () => {
 
           {/* Load More Button */}
           {hasMorePosts && (
-            <div className="text-center mt-12">
-              <Button 
-                variant="outline" 
+            <div className="text-center mt-16">
+              <Button
+                variant="default"
                 size="lg"
                 onClick={handleLoadMore}
                 disabled={isLoading}
-                className="px-8 py-6 text-lg font-medium border-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300"
+                className="px-10 py-6 text-lg font-bold bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    Loading...
+                    <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                    Loading More Posts...
                   </>
                 ) : (
                   <>
                     Load More Posts
-                    <ArrowRight className="h-5 w-5" />
+                    <ArrowRight className="h-5 w-5 ml-2" />
                   </>
                 )}
               </Button>
@@ -260,8 +260,8 @@ const Blog = () => {
 
           {/* All posts loaded message */}
           {!hasMorePosts && visiblePosts > 6 && (
-            <div className="text-center mt-12">
-              <p className="text-muted-foreground">You've reached the end! 🎉</p>
+            <div className="text-center mt-16">
+              <p className="text-gray-600 text-xl font-semibold">You've explored all our blog posts! 🎉</p>
             </div>
           )}
         </div>
