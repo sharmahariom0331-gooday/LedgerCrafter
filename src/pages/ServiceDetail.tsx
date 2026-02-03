@@ -259,24 +259,58 @@ const ServiceDetail = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="hero-gradient py-16">
-        <div className="container mx-auto">
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-              {service.title}
-            </h1>
-            <p className="text-xl text-primary-foreground/80 mb-6">
-              {service.subtitle}
-            </p>
-            <p className="text-primary-foreground/70 mb-8">
-              {service.description}
-            </p>
-            <Button variant="hero" size="lg" asChild>
-              <a href="#lead-form">
-                <Phone className="h-5 w-5" />
-                Get Started
-              </a>
-            </Button>
+      <section className="relative bg-gradient-to-br from-indigo-900 via-blue-900 to-slate-800 py-24 overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid-detail" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="white" strokeWidth="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#grid-detail)" />
+          </svg>
+        </div>
+
+        {/* Gradient blobs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="container mx-auto relative z-10 px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="animate-fade-in">
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
+                {service.title}
+              </h1>
+              <p className="text-2xl text-blue-200 font-semibold mb-6">
+                {service.subtitle}
+              </p>
+              <p className="text-lg text-blue-100/80 mb-8 leading-relaxed">
+                {service.description}
+              </p>
+              <Button
+                size="lg"
+                asChild
+                className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-bold rounded-2xl px-8 py-6 text-lg shadow-lg hover:shadow-2xl transition-all"
+              >
+                <a href="#lead-form">
+                  <Phone className="h-5 w-5 mr-2" />
+                  Get Started
+                </a>
+              </Button>
+            </div>
+
+            {/* Service Image */}
+            {service.image && (
+              <div className="relative animate-fade-in" style={{ animationDelay: "0.2s" }}>
+                <div className="absolute -inset-6 bg-gradient-to-br from-blue-500/30 to-indigo-500/30 rounded-3xl blur-3xl" />
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="relative rounded-3xl shadow-2xl w-full h-auto"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
