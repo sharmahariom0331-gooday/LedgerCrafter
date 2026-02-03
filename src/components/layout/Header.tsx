@@ -131,50 +131,46 @@ const Header = () => {
 
             <Link
               to="/blog"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/blog") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/blog")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Blog
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/about"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/about") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/about")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               About
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/faqs"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/faqs") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/faqs")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               FAQs
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
 
             <Link
               to="/contact"
-              className={`relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group ${
-                isActive("/contact") 
-                  ? "text-primary bg-primary/5" 
-                  : "text-foreground hover:text-primary"
+              className={`nav-link px-4 py-2 text-sm font-semibold transition-all duration-300 ${
+                isActive("/contact")
+                  ? "active text-primary"
+                  : "text-foreground"
               }`}
             >
               Contact
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-1/2 transition-all duration-300" />
             </Link>
           </nav>
 
