@@ -110,10 +110,10 @@ const HeroSection = () => {
           </p>
 
           {/* Search Bar */}
-          <div className="max-w-xl mx-auto mb-8 animate-fade-in relative" style={{ animationDelay: "0.2s" }}>
-            <form onSubmit={handleSearch} className="relative flex">
+          <div className="max-w-2xl mx-auto mb-10 animate-fade-in relative" style={{ animationDelay: "0.2s" }}>
+            <form onSubmit={handleSearch} className="relative flex gap-2">
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-cyan-300" />
                 <Input
                   type="text"
                   placeholder="Search for services..."
@@ -124,12 +124,12 @@ const HeroSection = () => {
                   }}
                   onFocus={() => searchQuery.length > 0 && setShowSuggestions(true)}
                   onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                  className="w-full h-14 pl-12 pr-4 rounded-l-xl border-2 border-r-0 border-muted bg-card text-foreground text-lg shadow-lg focus:border-primary transition-colors"
+                  className="w-full h-16 pl-14 pr-6 rounded-2xl border-2 border-cyan-400/30 bg-white/10 backdrop-blur-md text-white text-lg shadow-2xl focus:border-cyan-400 transition-all placeholder:text-white/50"
                 />
               </div>
               <Button
                 type="submit"
-                className="h-14 px-8 rounded-l-none rounded-r-xl bg-primary hover:bg-primary/90 text-primary-foreground text-lg font-medium shadow-lg"
+                className="h-16 px-10 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-lg font-semibold shadow-2xl transition-all duration-300 hover:shadow-cyan-500/50"
               >
                 Search
               </Button>
