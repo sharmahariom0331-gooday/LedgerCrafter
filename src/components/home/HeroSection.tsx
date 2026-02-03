@@ -137,15 +137,15 @@ const HeroSection = () => {
             
             {/* Search Suggestions */}
             {showSuggestions && filteredServices.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto animate-fade-in">
+              <div className="absolute top-full left-0 right-0 mt-4 bg-slate-800/95 border border-cyan-400/20 rounded-2xl shadow-2xl z-50 max-h-80 overflow-y-auto animate-fade-in backdrop-blur-md">
                 {filteredServices.slice(0, 8).map((service) => (
                   <Link
                     key={service.slug}
                     to={`/services/${service.slug}`}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-muted transition-colors text-left text-foreground border-b border-border/50 last:border-0"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-cyan-500/20 transition-colors text-left text-cyan-100 border-b border-cyan-400/10 last:border-0"
                     onClick={() => setShowSuggestions(false)}
                   >
-                    <Search className="h-4 w-4 text-muted-foreground" />
+                    <Search className="h-4 w-4 text-cyan-400" />
                     {service.name}
                   </Link>
                 ))}
