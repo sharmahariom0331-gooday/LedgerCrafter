@@ -37,32 +37,32 @@ const About = () => {
       </section>
 
       {/* Welcome Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto">
+      <section className="py-24 bg-gradient-to-br from-background via-background to-teal-50">
+        <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="animate-fade-in">
-              <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+              <span className="inline-block px-5 py-2 rounded-full bg-teal-100 text-teal-700 text-sm font-bold mb-6 uppercase tracking-wide">
                 Our Story
               </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-8 leading-tight">
                 Welcome to LedgerCrafter.in
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              <p className="text-lg text-gray-600 leading-relaxed mb-6">
                 LedgerCrafter.in is built to simplify finance, tax and legal compliance for individuals and businesses. Based in Rohtak, Haryana, we deliver professional support with transparency and speed. Our experts help you stay compliant while you focus on growth.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              <p className="text-lg text-gray-600 leading-relaxed mb-6">
                 We understand that navigating the complex landscape of legal and tax compliance can be overwhelming for businesses. That's why we've created a platform that combines expertise, technology, and personalized service to make the process seamless and stress-free.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-lg text-gray-600 leading-relaxed">
                 Whether you're a startup founder, an established business owner, or an individual taxpayer, we're here to guide you through every step of your compliance journey with clarity and confidence.
               </p>
             </div>
             <div className="relative animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              <div className="absolute -inset-6 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-3xl" />
+              <div className="absolute -inset-6 bg-gradient-to-r from-teal-500/30 to-green-500/30 rounded-3xl blur-3xl" />
               <img
                 src={aboutOfficeImg}
                 alt="LedgerCrafter Office"
-                className="relative rounded-2xl shadow-2xl w-full"
+                className="relative rounded-3xl shadow-2xl w-full"
               />
             </div>
           </div>
